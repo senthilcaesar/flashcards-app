@@ -6,12 +6,12 @@
     <title>Flashcards</title>
     <style>
       :root {
-        --bg: #0f172a;
-        --panel: #111827;
-        --text: #e5e7eb;
-        --muted: #9ca3af;
-        --accent: #22d3ee;
-        --accent-2: #a78bfa;
+        --bg: #f5f5dc; /* Beige background */
+        --panel: #eaddc7; /* Lighter beige for panels */
+        --text: #3b2f2f; /* Dark brown text */
+        --muted: #7a5c5c; /* Muted brown text */
+        --accent: #c7a58c; /* Soft accent color */
+        --accent-2: #a98c78; /* Darker accent */
       }
 
       * {
@@ -20,19 +20,8 @@
 
       body {
         margin: 0;
-        font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu,
-          Cantarell, "Noto Sans", Arial, "Apple Color Emoji", "Segoe UI Emoji";
-        background: radial-gradient(
-            1200px 800px at 80% -10%,
-            rgba(167, 139, 250, 0.25),
-            transparent 40%
-          ),
-          radial-gradient(
-            1000px 600px at -10% 30%,
-            rgba(34, 211, 238, 0.25),
-            transparent 40%
-          ),
-          var(--bg);
+        font: 16px/1.5 Georgia, serif; /* Classic serif font */
+        background: var(--bg);
         color: var(--text);
         min-height: 100vh;
         display: grid;
@@ -40,18 +29,12 @@
       }
 
       .app {
-        width: min(900px, 92vw);
+        width: min(1200px, 92vw);
         padding: 2rem;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.02),
-          rgba(255, 255, 255, 0)
-        );
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--panel);
+        border: 1px solid var(--accent);
         border-radius: 16px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35),
-          inset 0 1px rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
       }
 
       header {
@@ -63,7 +46,7 @@
       }
 
       h1 {
-        font-size: 1.25rem;
+        font-size: 1.5rem; /* Larger for a more novel-like feel */
         margin: 0;
         letter-spacing: 0.2px;
       }
@@ -74,40 +57,39 @@
         gap: 0.5rem;
       }
 
-      input[type="text"],
       textarea {
         width: 100%;
-        background: #0b1020;
+        background: #f0e6d6; /* Slightly darker beige for textarea */
         color: var(--text);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--accent);
         border-radius: 10px;
         padding: 0.6rem 0.75rem;
         outline: none;
-      }
-
-      textarea {
         resize: vertical;
-        min-height: 64px;
+        min-height: 120px; /* Increased height */
+        font-family: inherit; /* Inherit the body font */
       }
 
       button {
-        background: linear-gradient(
-          180deg,
-          rgba(34, 211, 238, 0.9),
-          rgba(34, 211, 238, 0.8)
-        );
-        color: #032126;
+        background: var(--accent);
+        color: var(--bg);
         border: none;
         border-radius: 10px;
         padding: 0.6rem 0.9rem;
         font-weight: 600;
         cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      button:hover:not(:disabled) {
+        background: var(--accent-2);
+        transform: translateY(-1px);
       }
 
       button.secondary {
         background: transparent;
-        color: var(--text);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--muted);
+        border: 1px solid var(--accent);
       }
 
       button:disabled {
@@ -117,18 +99,14 @@
 
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 12px;
         margin-top: 1rem;
       }
 
       .card {
-        background: linear-gradient(
-          180deg,
-          rgba(17, 24, 39, 0.9),
-          rgba(17, 24, 39, 0.8)
-        );
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: #eaddc7; /* Card background */
+        border: 1px solid var(--accent);
         border-radius: 12px;
         padding: 14px;
         min-height: 140px;
@@ -139,14 +117,14 @@
       }
 
       .card:hover {
-        border-color: rgba(34, 211, 238, 0.3);
+        border-color: var(--accent-2);
         transform: translateY(-2px);
       }
 
       .card h3 {
         font-size: 1rem;
         margin: 0 0 0.25rem;
-        color: white;
+        color: var(--text);
       }
 
       .card p {
@@ -158,7 +136,7 @@
         text-align: center;
         padding: 2rem 1rem;
         color: var(--muted);
-        border: 1px dashed rgba(255, 255, 255, 0.12);
+        border: 1px dashed var(--accent);
         border-radius: 12px;
       }
 
@@ -183,14 +161,10 @@
         border: 0;
       }
 
-      input:focus,
+      textarea:focus,
       button:focus {
-        outline: 2px solid var(--accent);
+        outline: 2px solid var(--accent-2);
         outline-offset: 2px;
-      }
-
-      button:hover:not(:disabled) {
-        transform: translateY(-1px);
       }
 
       .delete-btn {
@@ -221,9 +195,9 @@
       }
 
       .status.loading {
-        background: rgba(34, 211, 238, 0.1);
-        color: var(--accent);
-        border: 1px solid rgba(34, 211, 238, 0.3);
+        background: rgba(200, 160, 140, 0.1);
+        color: var(--accent-2);
+        border: 1px solid var(--accent);
       }
 
       .status.error {
@@ -236,6 +210,28 @@
         background: rgba(34, 197, 94, 0.1);
         color: #22c55e;
         border: 1px solid rgba(34, 197, 94, 0.3);
+      }
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        place-items: center;
+      }
+
+      .modal {
+        background: var(--panel);
+        padding: 2rem;
+        border-radius: 16px;
+        width: min(1000px, 90vw);
+      }
+
+      .modal textarea {
+        min-height: 200px;
       }
     </style>
   </head>
@@ -258,18 +254,16 @@
       <section aria-labelledby="new-card">
         <h2 id="new-card" class="sr-only">Create a new flashcard</h2>
         <div style="display: grid; gap: 0.5rem; grid-template-columns: 1fr 1fr">
-          <input
+          <textarea
             id="front"
-            type="text"
             placeholder="Front (question / term)"
             aria-label="Front"
-          />
-          <input
+          ></textarea>
+          <textarea
             id="back"
-            type="text"
             placeholder="Back (answer / definition)"
             aria-label="Back"
-          />
+          ></textarea>
         </div>
         <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem">
           <button id="addBtn">Add Card</button>
@@ -289,10 +283,24 @@
       </section>
 
       <div class="footer">
-        <span>💡 Tip: Click a card to flip it • 🌍 Shared with everyone</span>
+        <span>💡 Tip: Click a card to edit it.</span>
         <span id="count">0 cards</span>
       </div>
     </main>
+
+    <div class="modal-overlay" id="editModalOverlay">
+      <div class="modal">
+        <h2 style="margin-top: 0">Edit Flashcard</h2>
+        <div style="display: grid; gap: 0.5rem; grid-template-columns: 1fr 1fr">
+          <textarea id="editFront"></textarea>
+          <textarea id="editBack"></textarea>
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+          <button id="saveEditBtn">Save</button>
+          <button id="cancelEditBtn" class="secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Supabase JavaScript Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
@@ -320,9 +328,15 @@
       const importBtn = document.getElementById("importBtn");
       const migrateBtn = document.getElementById("migrateBtn");
       const status = document.getElementById("status");
+      const editModalOverlay = document.getElementById("editModalOverlay");
+      const editFront = document.getElementById("editFront");
+      const editBack = document.getElementById("editBack");
+      const saveEditBtn = document.getElementById("saveEditBtn");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
 
       let cards = [];
       let isLoading = false;
+      let editingCardIndex = null;
 
       // Status messages
       function showStatus(message, type = "loading") {
@@ -404,6 +418,26 @@
             "Failed to save card. Please check your internet connection.",
             "error"
           );
+          return false;
+        }
+      }
+
+      async function updateCardInSupabase(cardId, frontText, backText) {
+        try {
+          showStatus("Updating card...", "loading");
+          const { error } = await supabase
+            .from("flashcards")
+            .update({ front: frontText, back: backText })
+            .eq("id", cardId);
+
+          if (error) {
+            showStatus(`Failed to update card: ${error.message}`, "error");
+            return false;
+          }
+          showStatus("Card updated successfully!", "success");
+          return true;
+        } catch (error) {
+          showStatus("Failed to update card.", "error");
           return false;
         }
       }
@@ -498,49 +532,58 @@
           el.setAttribute("role", "button");
           el.setAttribute("aria-label", `Flashcard: ${card.front}`);
 
-          let flipped = false;
-
-          function updateCard() {
-            el.innerHTML = `
-            ${
-              flipped
-                ? `<h3>${card.back}</h3><p>${card.front}</p>`
-                : `<h3>${card.front}</h3><p>${card.back}</p>`
-            }
+          el.innerHTML = `
+            <h3>${card.front}</h3>
+            <p>${card.back}</p>
             <button class="delete-btn" title="Delete card" aria-label="Delete this card">×</button>
           `;
 
-            const deleteBtn = el.querySelector(".delete-btn");
-            deleteBtn.addEventListener("click", (e) => {
-              e.stopPropagation();
-              deleteCard(card.id, index);
-            });
-          }
-
-          function flip() {
-            flipped = !flipped;
-            updateCard();
-          }
-
-          updateCard();
+          const deleteBtn = el.querySelector(".delete-btn");
+          deleteBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteCard(card.id, index);
+          });
 
           el.addEventListener("click", (e) => {
             if (!e.target.classList.contains("delete-btn")) {
-              flip();
-            }
-          });
-
-          el.addEventListener("keypress", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              if (!e.target.classList.contains("delete-btn")) {
-                flip();
-                e.preventDefault();
-              }
+              openEditModal(card, index);
             }
           });
 
           list.appendChild(el);
         });
+      }
+
+      function openEditModal(card, index) {
+        editingCardIndex = index;
+        editFront.value = card.front;
+        editBack.value = card.back;
+        editModalOverlay.style.display = "grid";
+      }
+
+      function closeEditModal() {
+        editingCardIndex = null;
+        editModalOverlay.style.display = "none";
+      }
+
+      async function handleSaveEdit() {
+        const newFront = editFront.value.trim();
+        const newBack = editBack.value.trim();
+
+        if (!newFront || !newBack) {
+          showStatus("Front and back cannot be empty.", "error");
+          return;
+        }
+
+        const card = cards[editingCardIndex];
+        card.front = newFront;
+        card.back = newBack;
+
+        const success = await updateCardInSupabase(card.id, newFront, newBack);
+        if (success) {
+          render();
+          closeEditModal();
+        }
       }
 
       async function addCard() {
@@ -702,6 +745,8 @@
       exportBtn.addEventListener("click", exportCards);
       importBtn.addEventListener("click", importCards);
       migrateBtn.addEventListener("click", migrateLocalData);
+      saveEditBtn.addEventListener("click", handleSaveEdit);
+      cancelEditBtn.addEventListener("click", closeEditModal);
 
       // Enter key support
       front.addEventListener("keypress", (e) => {
